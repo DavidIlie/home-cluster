@@ -51,3 +51,29 @@ groups:
             change may be refusing good copy.
           dashboard_url: https://monitoring.davidapps.dev/d/libertos-engine-pipeline
           runbook_url: https://github.com/DavidIlie/home-cluster/blob/main/docs/runbooks/libertosEngine.md
+  - name: libertos.auth
+    interval: 1m
+    rules:
+      # Auth traffic is a few requests an hour, so the window is an hour: two
+      # errors and a majority share, so one failed request never pages.
+      # Backtested against the 16-17 Nov 2026 outage (fires within the first
+      # hour) and the two clean weeks after it.
+      - alert: LibertosSignInServerErrors
+        expr: >-
+          sum(increase(traces_spanmetrics_calls_total{service="libertos-web",span_kind="SPAN_KIND_SERVER",span_name=~"(GET|POST) /api/auth/\\[\\.\\.\\.all\\]",status_code="STATUS_CODE_ERROR"}[1h])) >= 2
+          and
+          sum(increase(traces_spanmetrics_calls_total{service="libertos-web",span_kind="SPAN_KIND_SERVER",span_name=~"(GET|POST) /api/auth/\\[\\.\\.\\.all\\]",status_code="STATUS_CODE_ERROR"}[1h]))
+          /
+          sum(increase(traces_spanmetrics_calls_total{service="libertos-web",span_kind="SPAN_KIND_SERVER",span_name=~"(GET|POST) /api/auth/\\[\\.\\.\\.all\\]"}[1h])) > 0.5
+        for: 5m
+        labels:
+          severity: critical
+          service: libertos-web
+          namespace: bostan
+        annotations:
+          summary: Sign-in and session calls on libertos.org are failing
+          description: >-
+            More than half of the last hour's /api/auth requests answered 5xx,
+            at least two of them. Readers cannot sign in or sign up. Check the
+            libertos-web pod log in davidapps-cluster (namespace
+            bostan-libertos) and the last web image rollout.

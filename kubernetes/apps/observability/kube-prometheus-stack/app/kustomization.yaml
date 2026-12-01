@@ -7,4 +7,3 @@ resources:
   - ./helmrelease.yaml
   - ./prometheusrule.yaml
   - ./clickhouse-prometheusrule.yaml
-  - ./libertos-prometheusrule.yaml
