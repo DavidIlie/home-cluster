@@ -1,0 +1,27 @@
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: libertos
+spec:
+  groups:
+    - name: libertos-auth
+      rules:
+        # libertos.org runs on davidapps-cluster, but its traces and Tempo's
+        # span metrics live here. Auth traffic is a few requests an hour, so
+        # the window is an hour: two errors and a majority share, so one
+        # failed request never pages. Backtested against the 16-17 Nov 2026
+        # outage (fires within the first hour) and two clean weeks after it.
+        - alert: LibertosSignInServerErrors
+          expr: |
+            sum(increase(traces_spanmetrics_calls_total{service="libertos-web", span_kind="SPAN_KIND_SERVER", span_name=~"(GET|POST) /api/auth/\\[\\.\\.\\.all\\]", status_code="STATUS_CODE_ERROR"}[1h])) >= 2
+            and
+            sum(increase(traces_spanmetrics_calls_total{service="libertos-web", span_kind="SPAN_KIND_SERVER", span_name=~"(GET|POST) /api/auth/\\[\\.\\.\\.all\\]", status_code="STATUS_CODE_ERROR"}[1h]))
+              / sum(increase(traces_spanmetrics_calls_total{service="libertos-web", span_kind="SPAN_KIND_SERVER", span_name=~"(GET|POST) /api/auth/\\[\\.\\.\\.all\\]"}[1h])) > 0.5
+          for: 5m
+          labels:
+            severity: critical
+            service: libertos-web
+          annotations:
+            summary: Sign-in and session calls on libertos.org are failing
+            description: More than half of /api/auth requests answered 5xx over the last hour. Readers cannot sign in or sign up. Check the libertos-web pod log in davidapps-cluster (namespace bostan-libertos) and the last web image rollout.
