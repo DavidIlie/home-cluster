@@ -17,7 +17,7 @@ spec:
           reloader.stakater.com/auto: "true"
         containers:
           app:
-            image: {repository: python, tag: 3.15-alpine@sha256:0f9552bb28711333da16915ec146f5e6bb44a7fdac9ced15dc17c2e0206346dd}
+            image: {repository: python, tag: 3.15-alpine@sha256:730e98cd3e2b865e159a374ae3297bb811cee716e94bb027865e53ea805b4614}
             command: [python3, /scripts/exporter.py]
             resources:
               requests: {cpu: 10m, memory: 32Mi}
