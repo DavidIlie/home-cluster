@@ -26,7 +26,7 @@ spec:
           app:
             image:
               repository: clickhouse/clickhouse-server
-              tag: 26.9.17.8-alpine@sha256:b60c1977f4f0f7375d4a6978007b01278495fcfaa5215ad8fca1dd0accbf38cf
+              tag: 26.11.17.11-alpine@sha256:9e19f5a6f96655cddce73fc195fd72f313b92838b02841cb6204b1c8401a4abf
               pullPolicy: IfNotPresent
             # Credentials + network ACL live in the SOPS-encrypted
             # `clickhouse-users` ConfigMap mounted at users.d/users.xml, so the
