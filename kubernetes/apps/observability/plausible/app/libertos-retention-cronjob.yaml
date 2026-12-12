@@ -30,7 +30,7 @@ spec:
             seccompProfile: { type: RuntimeDefault }
           containers:
             - name: retention
-              image: clickhouse/clickhouse-server:26.9.17.8-alpine@sha256:b60c1977f4f0f7375d4a6978007b01278495fcfaa5215ad8fca1dd0accbf38cf
+              image: clickhouse/clickhouse-server:26.9.53.10-alpine@sha256:3caf13e10dd2d9b001196d2c8e6634340e0703cd2470b5571172f41b95deda0b
               command: ["sh", "-eu", "-c"]
               args:
                 - |
