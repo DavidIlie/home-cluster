@@ -69,7 +69,7 @@ spec:
             fsGroup: 101
           containers:
             - name: clickhouse
-              image: clickhouse/clickhouse-server:26.9@sha256:387ebbcca253026def04dc79e83d2323ac7d97bf309ddd090a8a3c702573e01a
+              image: clickhouse/clickhouse-server:26.9@sha256:b7c852b40709f0791fc9d2c6ca767f45035be177a4f8b0c214e07c7e5c184b88
               imagePullPolicy: IfNotPresent
               ports:
                 - name: metrics
