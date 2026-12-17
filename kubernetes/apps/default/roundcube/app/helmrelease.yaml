@@ -31,7 +31,7 @@ spec:
           app:
             image:
               repository: docker.io/roundcube/roundcubemail
-              tag: 1.7.7-apache@sha256:1cdbfd54d23be1b72abdb9596203237ce2cf7413aeb51135e410db7e3bf2377b
+              tag: 1.7.7-apache@sha256:8641bc68a66dac8929aef6782c32c18aa247413a0f0b571e16204039ad2e5497
             env:
               TZ: Europe/Bucharest
               ROUNDCUBEMAIL_DEFAULT_HOST: ssl://192.168.100.95
