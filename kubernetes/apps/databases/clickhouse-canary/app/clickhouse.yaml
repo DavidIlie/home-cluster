@@ -86,7 +86,7 @@ spec:
                 - name: clickhouse-data
                   mountPath: /var/lib/clickhouse
             - name: clickhouse-backup
-              image: altinity/clickhouse-backup:2.8.1@sha256:08016b048f7e6035c048501315c2a788e5a782f15f168e042c7bd48d5a388cc4
+              image: altinity/clickhouse-backup:2.8.5@sha256:28dbcbe265f28b3ce599353ff811645a787948169d7869f1fd7468cbc04f7697
               imagePullPolicy: IfNotPresent
               args:
                 - server
