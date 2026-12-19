@@ -40,7 +40,7 @@ spec:
           app:
             image:
               repository: nginx
-              tag: latest@sha256:de707b1306d43065f013aa76e07e2730dc380dd813e45cfd4d36a3cd54fc195d
+              tag: latest@sha256:068d19198541200c33403d5be08fd270ddc10aad60f0eaa8770fc05bb7a74814
               pullPolicy: IfNotPresent
             args:
               - nginx
