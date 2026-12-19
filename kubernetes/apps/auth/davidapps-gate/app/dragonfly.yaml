@@ -27,7 +27,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: dragonfly
-          image: ghcr.io/dragonflydb/dragonfly:v2.0.2@sha256:061f00b201b58e12f974e4e96c761a881ee1c05e9d8ee967466a604b7299753b
+          image: ghcr.io/dragonflydb/dragonfly:v2.0.9@sha256:199b9b600b51c9956376d7bf3485ddb42da5702f1d9568a1b92c7a25b25a3689
           imagePullPolicy: IfNotPresent
           args:
             - --logtostderr
