@@ -5,7 +5,7 @@ metadata:
   name: dragonfly
   namespace: databases
 spec:
-  image: ghcr.io/dragonflydb/dragonfly:v2.0.2@sha256:061f00b201b58e12f974e4e96c761a881ee1c05e9d8ee967466a604b7299753b
+  image: ghcr.io/dragonflydb/dragonfly:v2.2.1@sha256:5fb33b152ccf54d304e1914cb6b94e0a18f06a70140762f50ed51a63de49c858
   replicas: 1
   env:
     - name: MAX_MEMORY
