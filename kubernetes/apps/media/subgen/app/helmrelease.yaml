@@ -33,7 +33,7 @@ spec:
           app:
             image:
               repository: docker.io/mccloud/subgen
-              tag: latest@sha256:2059d4425918f98667daa04485e45c0910cff05b23f039857899aedafc1538d0
+              tag: latest@sha256:5cecf52803eab6dc1444ad78999c64830f0be736573e7039d70a88c771f3f038
             env:
               TZ: Europe/Bucharest
               PUID: "1000"
