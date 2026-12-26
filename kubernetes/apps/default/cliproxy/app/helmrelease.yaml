@@ -150,7 +150,7 @@ spec:
           app:
             image:
               repository: ghcr.io/davidilie/cliproxyapi # {"$imagepolicy": "flux-system:cliproxy:name"}
-              tag: 921c4ae97fa9e8371011d8423fe9c8b0451fa199@sha256:a05a26daeaf7ecbd98e477c1083037c15ff3baacf65be4fe658cf5e3a4ff33e9
+              tag: 8a6db3be3b230ce87e78beb488e06d1e8a8341a4@sha256:f287e415d08d18c0a92b7c5da8598d072906d3ee475cd4e752d0c322307c677b
             command: ["/CLIProxyAPI/CLIProxyAPI"]
             args: ["-config", "/config-data/config.yaml"]
             env:
