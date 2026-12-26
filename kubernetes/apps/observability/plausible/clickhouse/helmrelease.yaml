@@ -26,7 +26,7 @@ spec:
           app:
             image:
               repository: clickhouse/clickhouse-server
-              tag: 26.9.17.8-alpine@sha256:b60c1977f4f0f7375d4a6978007b01278495fcfaa5215ad8fca1dd0accbf38cf
+              tag: 26.12.8.12-alpine@sha256:1e6f5dae852eaf9c292dd9ecd0289994b03e911455464e44f599fef89e5f8301
               pullPolicy: IfNotPresent
             probes:
               liveness: &probes
