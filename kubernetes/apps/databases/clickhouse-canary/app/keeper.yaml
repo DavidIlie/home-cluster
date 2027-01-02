@@ -44,7 +44,7 @@ spec:
             fsGroup: 101
           containers:
             - name: clickhouse-keeper
-              image: clickhouse/clickhouse-keeper:26.9@sha256:e91b1b37cbaadf47b952f4942824763acde08a26bf78302d2f00065e68ae9e04
+              image: clickhouse/clickhouse-keeper:26.12@sha256:c624c35a58de8f1b3be1aaf2275965d4d0666dac4f1008974d43a763765058bd
               imagePullPolicy: IfNotPresent
               resources:
                 requests:
